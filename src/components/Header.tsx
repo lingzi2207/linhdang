@@ -29,12 +29,12 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate }) => {
         <button
           id="brand-home-link"
           onClick={() => handleNavClick('trang-chu')}
-          className="text-left group focus:outline-none cursor-pointer"
+          className="text-left group focus:outline-none cursor-pointer py-1"
         >
-          <span className="font-serif-editorial text-xl sm:text-2xl font-bold tracking-tight text-[#1C1A17] block leading-none">
+          <span className="font-serif-editorial text-xl sm:text-2xl font-bold tracking-tight text-[#1C1A17] block leading-none uppercase">
             {t.name}
           </span>
-          <span className="text-[11px] tracking-wider uppercase text-[#6B7280] font-medium mt-1 block">
+          <span className="text-[10px] sm:text-[11px] tracking-wider text-[#6B7280] font-medium mt-1 block leading-tight whitespace-pre-line">
             {t.title}
           </span>
         </button>
@@ -50,15 +50,15 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate }) => {
                   key={page.id}
                   id={`nav-${page.id}`}
                   onClick={() => handleNavClick(page.id)}
-                  className={`px-3.5 py-2 transition-all relative font-medium cursor-pointer ${
+                  className={`w-24 lg:w-28 h-10 flex items-center justify-center text-center transition-all relative font-medium cursor-pointer ${
                     isActive
                       ? 'text-[#1C1A17] font-semibold bg-gray-100'
                       : 'text-[#6B7280] hover:text-[#1C1A17] hover:bg-gray-50'
                   }`}
                 >
-                  <span>{label}</span>
+                  <span className="truncate">{label}</span>
                   {isActive && (
-                    <span className="absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#995B24]" />
+                    <span className="absolute bottom-0 left-2 right-2 h-[2px] bg-[#995B24]" />
                   )}
                 </button>
               );

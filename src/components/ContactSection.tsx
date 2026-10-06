@@ -1,22 +1,26 @@
 import React, { useState } from 'react';
-import { Mail, Linkedin, Facebook, Copy, Check, ArrowUpRight, ShieldCheck, Clock, MapPin, Send } from 'lucide-react';
+import { Mail, Linkedin, Facebook, Copy, Check, ArrowUpRight, ShieldCheck, Clock, MapPin, Send, Phone } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { useLanguage } from '../context/LanguageContext';
 import { UI_TEXT } from '../data/translations';
 
 export const ContactSection: React.FC = () => {
-  const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
+  const [copiedType, setCopiedType] = useState<string | null>(null);
   const { language } = useLanguage();
   const t = UI_TEXT[language].contact;
 
   const email = PERSONAL_INFO.email || 'contact@linhdang.id.vn';
+  const phone = PERSONAL_INFO.phone || '0908 122 207';
+  const phoneDisplay = PERSONAL_INFO.phoneDisplay || '(+84) 908 122 207';
+  const zalo = PERSONAL_INFO.zalo || '0908 122 207';
+  const zaloUrl = PERSONAL_INFO.zaloUrl || `https://zalo.me/${phone.replace(/[^0-9]/g, '')}`;
   const linkedinUrl = 'https://www.linkedin.com';
   const facebookUrl = 'https://www.facebook.com';
 
-  const handleCopyEmail = (address: string) => {
-    navigator.clipboard.writeText(address);
-    setCopiedEmail(address);
-    setTimeout(() => setCopiedEmail(null), 2500);
+  const handleCopy = (text: string, type: string) => {
+    navigator.clipboard.writeText(text);
+    setCopiedType(type);
+    setTimeout(() => setCopiedType(null), 2500);
   };
 
   return (
@@ -24,42 +28,19 @@ export const ContactSection: React.FC = () => {
       <div className="max-w-5xl mx-auto px-6 sm:px-8 space-y-10">
         
         {/* Section Header */}
-        <div className="space-y-3 border-b border-[#E5E7EB] pb-6">
-          <span className="text-xs uppercase tracking-widest text-[#995B24] font-bold block">
-            {t.sectionBadge}
-          </span>
+        <div className="border-b border-[#E5E7EB] pb-6">
           <h1 className="text-3xl sm:text-4xl font-bold text-[#1C1A17] tracking-tight">
             {t.title}
           </h1>
-          <p className="text-base text-[#4B5563] max-w-2xl leading-relaxed">
-            {t.desc}
-          </p>
         </div>
 
-        {/* Priority Email Highlight Box */}
-        <div className="bg-white border-2 border-[#1C1A17] p-6 sm:p-8 shadow-xs space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#F3F4F6] text-[#1C1A17] text-xs font-bold uppercase tracking-wider">
-              <Mail size={15} className="text-[#995B24]" />
-              <span>{t.priorityBadge}</span>
-            </div>
-            <span className="text-xs text-[#6B7280] font-mono">
-              {t.responseTime}
-            </span>
-          </div>
-
-          <div className="space-y-2">
-            <h2 className="text-xl sm:text-2xl font-bold text-[#1C1A17]">
-              {t.emailPriorityTitle}
-            </h2>
-            <p className="text-sm text-[#4B5563] leading-relaxed max-w-2xl">
-              {t.emailPriorityDesc}
-            </p>
-          </div>
-
-          {/* Single Email Presentation */}
-          <div className="p-4 sm:p-5 bg-[#F9FAFB] border border-[#E5E7EB] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="min-w-0">
+        {/* Email Box */}
+        <div className="bg-white border-2 border-[#1C1A17] p-5 sm:p-7 shadow-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-10 h-10 rounded-xs bg-[#F3F4F6] text-[#1C1A17] flex items-center justify-center shrink-0">
+                <Mail size={18} className="text-[#995B24]" />
+              </div>
               <a
                 href={`mailto:${email}`}
                 className="text-lg sm:text-xl md:text-2xl font-mono font-bold text-[#1C1A17] hover:text-[#995B24] transition-colors truncate block"
@@ -71,11 +52,11 @@ export const ContactSection: React.FC = () => {
             <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
-                onClick={() => handleCopyEmail(email)}
+                onClick={() => handleCopy(email, 'email')}
                 className="flex items-center gap-2 px-3.5 py-2 text-xs font-semibold bg-white text-[#1C1A17] hover:bg-gray-50 border border-[#D1D5DB] rounded-xs transition-all cursor-pointer shadow-2xs"
-                title={copiedEmail === email ? t.copied : t.copyEmail}
+                title={copiedType === 'email' ? t.copied : t.copyEmail}
               >
-                {copiedEmail === email ? (
+                {copiedType === 'email' ? (
                   <>
                     <Check size={15} className="text-emerald-600" />
                     <span className="text-emerald-600 font-bold">{t.copied}</span>
@@ -99,72 +80,146 @@ export const ContactSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Social Networks & Professional Profiles */}
-        <div className="space-y-4">
-          <div className="border-b border-[#E5E7EB] pb-3">
-            <h3 className="text-lg font-bold text-[#1C1A17]">
-              {t.socialsTitle}
-            </h3>
-            <p className="text-xs text-[#6B7280]">
-              {t.socialsDesc}
-            </p>
+        {/* Contact Channels: Phone, Zalo, LinkedIn, Facebook */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {/* Phone */}
+          <div
+            id="contact-link-phone"
+            className="p-5 bg-white border border-[#E5E7EB] hover:border-[#1C1A17] hover:shadow-xs transition-all flex flex-col justify-between space-y-4"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xs bg-[#F3F4F6] text-[#1C1A17] flex items-center justify-center shrink-0">
+                <Phone size={18} className="text-[#995B24]" />
+              </div>
+              <div className="min-w-0">
+                <span className="text-xs uppercase font-bold text-[#6B7280] tracking-wider block">
+                  {t.phoneLabel}
+                </span>
+                <a
+                  href={`tel:${phone}`}
+                  className="text-base font-bold font-mono text-[#1C1A17] hover:text-[#995B24] transition-colors truncate block"
+                  title={t.callPhone}
+                >
+                  {phoneDisplay}
+                </a>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 pt-2 border-t border-[#F3F4F6]">
+              <a
+                href={`tel:${phone}`}
+                className="flex-1 text-center py-1.5 px-2 bg-[#1C1A17] hover:bg-[#322F2A] text-white rounded-xs text-xs font-semibold transition-all"
+              >
+                {t.callPhone}
+              </a>
+              <button
+                type="button"
+                onClick={() => handleCopy(phone, 'phone')}
+                className="p-1.5 text-[#4B5563] hover:text-[#1C1A17] bg-[#F9FAFB] hover:bg-gray-100 border border-[#E5E7EB] rounded-xs transition-all cursor-pointer"
+                title={copiedType === 'phone' ? t.copiedPhone : t.copyPhone}
+              >
+                {copiedType === 'phone' ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
+              </button>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {/* LinkedIn */}
-            <a
-              id="contact-link-linkedin"
-              href={linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group p-5 bg-white border border-[#E5E7EB] hover:border-[#0A66C2] hover:shadow-sm transition-all flex items-center justify-between"
-            >
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xs bg-[#F0F6FC] text-[#0A66C2] flex items-center justify-center group-hover:bg-[#0A66C2] group-hover:text-white transition-colors">
-                  <Linkedin size={22} />
+          {/* Zalo */}
+          <div
+            id="contact-link-zalo"
+            className="p-5 bg-white border border-[#E5E7EB] hover:border-[#0068FF] hover:shadow-xs transition-all flex flex-col justify-between space-y-4"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xs bg-[#EBF3FF] text-[#0068FF] flex items-center justify-center shrink-0 font-bold text-xs tracking-wider">
+                Zalo
+              </div>
+              <div className="min-w-0">
+                <span className="text-xs uppercase font-bold text-[#6B7280] tracking-wider block">
+                  {t.zaloLabel}
+                </span>
+                <a
+                  href={zaloUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-base font-bold font-mono text-[#1C1A17] hover:text-[#0068FF] transition-colors truncate block"
+                  title={t.chatZalo}
+                >
+                  {zalo}
+                </a>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 pt-2 border-t border-[#F3F4F6]">
+              <a
+                href={zaloUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 text-center py-1.5 px-2 bg-[#0068FF] hover:bg-[#0052CC] text-white rounded-xs text-xs font-semibold transition-all flex items-center justify-center gap-1"
+              >
+                <span>{t.chatZalo}</span>
+                <ArrowUpRight size={13} />
+              </a>
+              <button
+                type="button"
+                onClick={() => handleCopy(zalo, 'zalo')}
+                className="p-1.5 text-[#4B5563] hover:text-[#1C1A17] bg-[#F9FAFB] hover:bg-gray-100 border border-[#E5E7EB] rounded-xs transition-all cursor-pointer"
+                title={copiedType === 'zalo' ? t.copiedPhone : t.copyPhone}
+              >
+                {copiedType === 'zalo' ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
+              </button>
+            </div>
+          </div>
+
+          {/* LinkedIn */}
+          <a
+            id="contact-link-linkedin"
+            href={linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group p-5 bg-white border border-[#E5E7EB] hover:border-[#0A66C2] hover:shadow-xs transition-all flex flex-col justify-between space-y-4"
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xs bg-[#F0F6FC] text-[#0A66C2] flex items-center justify-center group-hover:bg-[#0A66C2] group-hover:text-white transition-colors shrink-0">
+                  <Linkedin size={20} />
                 </div>
                 <div>
-                  <span className="text-xs uppercase font-semibold text-[#6B7280] tracking-wider block">
-                    {t.linkedinSub}
-                  </span>
-                  <span className="text-base font-bold text-[#1C1A17] group-hover:text-[#0A66C2] transition-colors">
+                  <span className="text-base font-bold text-[#1C1A17] group-hover:text-[#0A66C2] transition-colors block">
                     LinkedIn
-                  </span>
-                  <span className="text-xs text-[#6B7280] block">
-                    {t.linkedinDesc}
                   </span>
                 </div>
               </div>
               <ArrowUpRight size={18} className="text-[#9CA3AF] group-hover:text-[#0A66C2] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-            </a>
+            </div>
+            <div className="pt-2 border-t border-[#F3F4F6] text-xs text-[#6B7280] group-hover:text-[#0A66C2] transition-colors font-medium flex items-center justify-between">
+              <span>linkedin.com</span>
+              <span>→</span>
+            </div>
+          </a>
 
-            {/* Facebook */}
-            <a
-              id="contact-link-facebook"
-              href={facebookUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group p-5 bg-white border border-[#E5E7EB] hover:border-[#1877F2] hover:shadow-sm transition-all flex items-center justify-between"
-            >
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xs bg-[#E7F3FF] text-[#1877F2] flex items-center justify-center group-hover:bg-[#1877F2] group-hover:text-white transition-colors">
-                  <Facebook size={22} />
+          {/* Facebook */}
+          <a
+            id="contact-link-facebook"
+            href={facebookUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group p-5 bg-white border border-[#E5E7EB] hover:border-[#1877F2] hover:shadow-xs transition-all flex flex-col justify-between space-y-4"
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xs bg-[#E7F3FF] text-[#1877F2] flex items-center justify-center group-hover:bg-[#1877F2] group-hover:text-white transition-colors shrink-0">
+                  <Facebook size={20} />
                 </div>
                 <div>
-                  <span className="text-xs uppercase font-semibold text-[#6B7280] tracking-wider block">
-                    {t.facebookSub}
-                  </span>
-                  <span className="text-base font-bold text-[#1C1A17] group-hover:text-[#1877F2] transition-colors">
+                  <span className="text-base font-bold text-[#1C1A17] group-hover:text-[#1877F2] transition-colors block">
                     Facebook
-                  </span>
-                  <span className="text-xs text-[#6B7280] block">
-                    {t.facebookDesc}
                   </span>
                 </div>
               </div>
               <ArrowUpRight size={18} className="text-[#9CA3AF] group-hover:text-[#1877F2] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-            </a>
-          </div>
+            </div>
+            <div className="pt-2 border-t border-[#F3F4F6] text-xs text-[#6B7280] group-hover:text-[#1877F2] transition-colors font-medium flex items-center justify-between">
+              <span>facebook.com</span>
+              <span>→</span>
+            </div>
+          </a>
         </div>
 
         {/* Working Guidelines / Commitments */}

@@ -1,11 +1,15 @@
 import { Project, ExperienceItem, PublishingService, EditorialArticle, Testimonial } from '../types';
 
 export const PERSONAL_INFO = {
-  name: 'Linh Đặng',
+  name: 'TUYẾT LINH',
   domain: 'linhdang.id.vn',
-  titles: 'Biên tập viên sách · Dịch giả · Chuyên gia Xuất bản',
+  titles: 'Biên tập viên, biên dịch, sáng tạo nội dung',
   location: 'Việt Nam',
   email: 'contact@linhdang.id.vn',
+  phone: '0908 122 207',
+  phoneDisplay: '(+84) 908 122 207',
+  zalo: '0908 122 207',
+  zaloUrl: 'https://zalo.me/0908122207',
   secondaryEmail: 'linhdang.editor@gmail.com',
   experienceYears: 12,
   publishedBooksCount: '65+',

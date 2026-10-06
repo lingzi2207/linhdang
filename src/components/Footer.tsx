@@ -24,7 +24,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <div className="space-y-2">
             <div className="flex items-center gap-3">
               <span className="font-serif-editorial text-2xl font-semibold text-[#1C1A17]">
-                Linh Đặng
+                {UI_TEXT[language].header.name}
               </span>
               <span className="text-xs font-mono text-[#8E877D] tracking-wide px-2 py-0.5 border border-[#E6E1D8] bg-[#FBF9F5]">
                 {PERSONAL_INFO.domain}
@@ -100,7 +100,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <div className="space-y-2">
             <span className="text-[#1C1A17] uppercase font-semibold block">{t.directContactTitle}</span>
             <p className="text-[#6B665E] leading-relaxed">
-              Email: {PERSONAL_INFO.email}
+              Email: {PERSONAL_INFO.email}<br />
+              {language === 'vi' ? 'Điện thoại / Zalo' : 'Phone / Zalo'}: {PERSONAL_INFO.phoneDisplay || PERSONAL_INFO.phone}
             </p>
           </div>
         </div>

@@ -41,7 +41,7 @@ export const NAV_PAGES: PageInfo[] = [
   },
   {
     id: 'lien-he',
-    label: { vi: 'Liên hệ & Hợp tác', en: 'Contact & Inquiries' },
+    label: { vi: 'Liên hệ', en: 'Contact' },
     shortLabel: { vi: 'Liên hệ', en: 'Contact' },
     pageNum: '05',
   },
@@ -50,8 +50,8 @@ export const NAV_PAGES: PageInfo[] = [
 export const UI_TEXT = {
   vi: {
     header: {
-      name: 'Linh Đặng',
-      title: 'Biên tập viên & Dịch giả',
+      name: 'TUYẾT LINH',
+      title: 'Biên tập viên, biên dịch,\nsáng tạo nội dung',
       langToggleAria: 'Chuyển đổi ngôn ngữ Tiếng Việt / Tiếng Anh',
       currentViewing: 'Đang xem',
       copyEnglishLinkTooltip: 'Sao chép đường link tiếng Anh riêng (?lang=en) để gửi đối tác',
@@ -83,7 +83,7 @@ export const UI_TEXT = {
         },
         {
           id: 'lien-he',
-          title: 'Liên hệ & Hợp tác',
+          title: 'Liên hệ',
           desc: 'Hộp thư trao đổi dự án, gửi gắm bản thảo. Ưu tiên qua Email, kèm LinkedIn & Facebook.',
           highlight: 'contact@linhdang.id.vn',
         },
@@ -95,6 +95,11 @@ export const UI_TEXT = {
       firstName: 'Tên (First name)',
       preferredName: 'Tên thường gọi (Preferred name)',
       altText: 'Đặng Thị Tuyết Linh - Chân dung',
+      educationBadge: 'HỌC VẤN & CHỨNG CHỈ NGHỀ NGHIỆP',
+      education: [
+        'Cử nhân Ngôn ngữ Nhật tại Trường Đại học Sư Phạm thành phố Hồ Chí Minh',
+        'Chứng chỉ Biên tập xuất bản tại Học viện Báo chí và Tuyên truyền;\nChứng chỉ Phát hành xuất bản phẩm tại Trường Đại học Văn hóa Hà Nội',
+      ],
     },
     projects: {
       sectionBadge: 'MỤC LỤC TÁC PHẨM · 2013 – 2026',
@@ -210,8 +215,14 @@ export const UI_TEXT = {
     },
     contact: {
       sectionBadge: 'HỘP THƯ LÀM VIỆC & KẾT NỐI NGHỀ NGHIỆP',
-      title: 'Liên hệ & Hợp tác',
+      title: 'Liên hệ',
       desc: 'Sẵn sàng tiếp nhận các đề cương bản thảo, dự án dịch thuật văn học, thẩm định xuất bản và cố vấn tủ sách tinh hoa.',
+      phoneLabel: 'Số điện thoại',
+      zaloLabel: 'Zalo',
+      copyPhone: 'Sao chép',
+      copiedPhone: 'Đã sao chép!',
+      callPhone: 'Gọi trực tiếp',
+      chatZalo: 'Nhắn Zalo',
       priorityBadge: 'PHƯƠNG THỨC TIẾP NHẬN ƯU TIÊN',
       responseTime: 'Phản hồi trong 24 – 48 giờ làm việc',
       emailPriorityTitle: 'Ưu tiên trao đổi chuyên môn qua Email',
@@ -250,7 +261,7 @@ export const UI_TEXT = {
       navAbout: 'Giới thiệu & Triết lý',
       navExperience: 'Kinh nghiệm & Dịch vụ',
       navEssays: 'Ghi chép & Tiểu luận',
-      navContact: 'Liên hệ & Hợp tác',
+      navContact: 'Liên hệ',
       colophonTitle: 'GHI CHÚ MỸ THUẬT (COLOPHON)',
       colophonDesc: 'Trang web được thiết kế theo phong cách xuất bản tĩnh lặng: kiểu chữ Nunito, màu giấy ngà tự nhiên (#FBF9F5) và mực đen ấm (#1C1A17).',
       directContactTitle: 'LIÊN HỆ TRỰC TIẾP',
@@ -267,8 +278,8 @@ export const UI_TEXT = {
   },
   en: {
     header: {
-      name: 'Linh Dang',
-      title: 'Book Editor & Literary Translator',
+      name: 'TUYET LINH',
+      title: 'Book editor, translator,\ncontent creator',
       langToggleAria: 'Switch language between Vietnamese and English',
       currentViewing: 'Viewing',
       copyEnglishLinkTooltip: 'Copy dedicated English link (?lang=en) for partners',
@@ -300,7 +311,7 @@ export const UI_TEXT = {
         },
         {
           id: 'lien-he',
-          title: 'Contact & Collaboration',
+          title: 'Contact',
           desc: 'Inquiries for manuscript appraisal, translation, and consulting. Email preferred.',
           highlight: 'contact@linhdang.id.vn',
         },
@@ -312,6 +323,11 @@ export const UI_TEXT = {
       firstName: 'First name',
       preferredName: 'Preferred name',
       altText: 'Linh Dang - Editorial Portrait',
+      educationBadge: 'ACADEMIC BACKGROUND & PROFESSIONAL CREDENTIALS',
+      education: [
+        'Bachelor of Japanese Linguistics & Literature, Ho Chi Minh City University of Education',
+        'Certified Publishing Editor (Academy of Journalism and Communication), Certified Publishing Distributor (Hanoi University of Culture)',
+      ],
     },
     projects: {
       sectionBadge: 'BIBLIOGRAPHY INDEX · 2013 – 2026',
@@ -427,8 +443,14 @@ export const UI_TEXT = {
     },
     contact: {
       sectionBadge: 'PROFESSIONAL INQUIRIES & COLLABORATION',
-      title: 'Contact & Collaboration',
+      title: 'Contact',
       desc: 'Open for manuscript development briefs, literary translations, institutional publishing consultations, and editorial masterclasses.',
+      phoneLabel: 'Phone / Hotline',
+      zaloLabel: 'Zalo',
+      copyPhone: 'Copy',
+      copiedPhone: 'Copied!',
+      callPhone: 'Direct call',
+      chatZalo: 'Open Zalo',
       priorityBadge: 'PREFERRED COMMUNICATION CHANNEL',
       responseTime: 'Standard reply within 24 – 48 business hours',
       emailPriorityTitle: 'Email Preferred for Editorial Inquiries',
@@ -467,7 +489,7 @@ export const UI_TEXT = {
       navAbout: 'About & Philosophy',
       navExperience: 'Experience & Services',
       navEssays: 'Editorial Essays',
-      navContact: 'Contact & Inquiries',
+      navContact: 'Contact',
       colophonTitle: 'COLOPHON & DESIGN ETHOS',
       colophonDesc: 'Designed in the spirit of silent typography: Nunito typeface, natural ivory paper tone (#FBF9F5), and warm charcoal black (#1C1A17).',
       directContactTitle: 'DIRECT INQUIRIES',
