@@ -1,0 +1,66 @@
+{
+  "title": "Linh Đặng, book editor and translator",
+  "description": "Đặng Thị Tuyết Linh is a book editor and translator in Ho Chi Minh City, working on manuscript appraisal, editing, Japanese and English to Vietnamese translation, and publishing.",
+  "nghe": "Book editing, translation and publishing",
+  "menu": {"du-an": "Books", "gioi-thieu": "About", "dich-vu": "Services", "kinh-nghiem": "Experience", "lien-he": "Contact"},
+  "bo_qua": "Skip to content", "mo_menu": "Menu", "ngon_ngu": "Language",
+  "h1": "I'm Linh, a book editor and translator",
+  "mo_dau": "I work on literature, art books, manga and children's books, from the first read of a manuscript to the printed copy. I work in Vietnamese, Japanese and English.",
+  "nut_chinh": "Talk about your manuscript", "nut_phu": "See the books",
+  "ke_sach": "Bookshelf: choose a spine to see what Linh did on that book",
+  "sach": {
+    "h2": "Books I've worked on",
+    "p": "A selection, each with the exact part I was responsible for.",
+    "loc": {"tat-ca": "All", "bien-tap": "Editing", "dich": "Translation", "xuat-ban": "Publishing", "kich-ban": "Script"},
+    "loc_nhan": "Filter by role", "dang_xem": "Showing {n} of {t} titles"
+  },
+  "gioi_thieu": {
+    "h2": "The person behind the words",
+    "ten": {"ho": "Last name", "ten": "First name", "goi": "Preferred name"},
+    "anh": "Linh, in black with glasses, sorts paper at a glowing light table set with dishes of pigment",
+    "p": [
+      "I studied Japanese at Ho Chi Minh City University of Education and then went into books. Since then I have worked through most stages of the process: proofreading, writing annotations, translating manga from Japanese, editing, and managing publication.",
+      "To me, a book holds a writer's time, thought and doubts. Whether I'm editing, checking or translating, I see myself as the author's partner."
+    ],
+    "nguyen_tac_h": "Three rules I keep",
+    "nguyen_tac": [
+      ["Respect the original voice", "Every author has a rhythm of their own. An editor helps that voice come through clearly and never bends it to personal habit."],
+      ["Listen to Vietnamese as it is spoken now", "When I translate or revise, I weigh accuracy to the source against music, suggestion and ease in today's Vietnamese."],
+      ["Stay out of sight", "Once the book is open, there should only be a conversation between the writer and the reader."]
+    ]
+  },
+  "dich_vu": {
+    "h2": "How I can help with your book",
+    "nut": "Ask about this",
+    "nhan": "What you get",
+    "muc": [
+      {"ten": "Manuscript appraisal", "p": "A close read of the content, structure and publishing prospects in Vietnam, with advice on which publishers to approach.", "ds": ["Core strengths and weaknesses", "Readership and place in the market", "Notes on character, pacing or argument"], "kq": "A written report with a plan for revision"},
+      {"ten": "Manuscript editing", "p": "Working line by line with the author to fix structure, clean up the prose and keep the voice intact.", "ds": ["Structural editing: plot, pacing, chapters", "Line editing and phrasing", "Checking terms and facts"], "kq": "A finished manuscript, discussed directly with the author"},
+      {"ten": "Book translation", "p": "Translation from Japanese and English into Vietnamese, faithful and natural to read.", "ds": ["Manga and children's books", "Literature and art books", "Glossaries and context notes"], "kq": "A clean translation, ready for the publisher"},
+      {"ten": "Publishing advice", "p": "For independent authors, cultural organisations and companies who want to make a book properly.", "ds": ["Format, paper, cover and binding", "Working with a publisher on the licence", "Release and launch planning"], "kq": "A full project file, from idea to bookshop shelf"}
+    ]
+  },
+  "kinh_nghiem": {
+    "h2": "Experience",
+    "muc": [
+      ["2025 to now", "Publishing manager", "Kỳ Chương Di Nghệ", "Managing the publication of Nguyễn Minh Quang's art book The Blues of Now."],
+      ["10/2025 to now", "Freelance language specialist", "DeepL, remote", "Assessing and correcting AI translation between Japanese, English and Vietnamese for accuracy, naturalness and cultural fit."],
+      ["12/2024 – 6/2026", "Head of publishing", "SBOOKS", "Set the criteria for appraising projects, managed content quality, and coordinated the editing and finishing of literary and academic manuscripts."],
+      ["2023 – 2024", "Community manager, Vietnam", "LinQ Inc., Japan, remote", "Wrote content, looked after the user community and researched communication strategy for the Vietnamese market."],
+      ["2020 – 2021", "Japanese translator", "NHN Entertainment Vietnam", "Translated and revised comics for the COMICO Vietnam platform."],
+      ["2020", "Editor", "Đông A", "Edited Grimm's Fairy Tales, wrote annotations for Số đỏ, and proofread several other titles."]
+    ],
+    "hoc_h": "Education and certificates",
+    "hoc": ["BA in Japanese, Ho Chi Minh City University of Education", "Certificate in editing for publication, Academy of Journalism and Communication", "Certificate in book distribution, Hanoi University of Culture"],
+    "doi_tac_h": "I've worked with"
+  },
+  "lien_he": {
+    "h2": "Tell me about your book",
+    "p": "Email is quickest. Manuscripts and ideas you send are kept confidential.",
+    "chep": "Copy address", "da_chep": "Copied", "loi_chep": "Please select and copy the address above",
+    "dien_thoai": "Phone", "noi": "Based in", "noi_v": "Ho Chi Minh City, or remote"
+  },
+  "chan": "Book editing, translation and publishing in Ho Chi Minh City.",
+  "len_dau": "Back to top",
+  "k404": ["This page isn't on the shelf", "The address may have changed or been mistyped.", "Go to the home page"]
+}

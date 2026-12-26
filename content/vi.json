@@ -1,0 +1,66 @@
+{
+  "title": "Linh Đặng, biên tập viên và dịch giả sách",
+  "description": "Trang của Đặng Thị Tuyết Linh, biên tập viên và dịch giả tại TP. Hồ Chí Minh. Thẩm định, biên tập, dịch sách Nhật, Anh sang Việt và quản lý xuất bản.",
+  "nghe": "Biên tập, dịch và xuất bản sách",
+  "menu": {"du-an": "Sách đã làm", "gioi-thieu": "Giới thiệu", "dich-vu": "Dịch vụ", "kinh-nghiem": "Kinh nghiệm", "lien-he": "Liên hệ"},
+  "bo_qua": "Đến nội dung chính", "mo_menu": "Menu", "ngon_ngu": "Ngôn ngữ",
+  "h1": "Tôi là Linh, biên tập viên và dịch giả sách",
+  "mo_dau": "Tôi làm sách văn học, sách nghệ thuật, truyện tranh và truyện thiếu nhi, từ lúc đọc thẩm định bản thảo đến khi sách ra bản in. Tôi làm việc bằng tiếng Việt, tiếng Nhật và tiếng Anh.",
+  "nut_chinh": "Trao đổi về bản thảo", "nut_phu": "Xem sách đã làm",
+  "ke_sach": "Kệ sách: chọn một gáy sách để xem Linh làm phần nào",
+  "sach": {
+    "h2": "Sách đã làm",
+    "p": "Một phần danh mục, kèm đúng phần việc tôi phụ trách trong từng cuốn.",
+    "loc": {"tat-ca": "Tất cả", "bien-tap": "Biên tập", "dich": "Dịch", "xuat-ban": "Quản lý xuất bản", "kich-ban": "Kịch bản"},
+    "loc_nhan": "Lọc theo phần việc", "dang_xem": "Đang hiện {n} trên {t} tựa"
+  },
+  "gioi_thieu": {
+    "h2": "Người đứng sau con chữ",
+    "ten": {"ho": "Họ", "ten": "Tên", "goi": "Tên thường gọi"},
+    "anh": "Linh mặc áo đen, đeo kính, cúi sắp xếp giấy bên bàn đèn sáng bày các đĩa bột màu",
+    "p": [
+      "Tôi học Ngôn ngữ Nhật ở Trường Đại học Sư phạm TP. Hồ Chí Minh rồi vào nghề sách. Từ đó tôi đi qua nhiều khâu: đọc bông, soát lỗi, biên soạn chú thích, dịch truyện tranh tiếng Nhật, biên tập, rồi quản lý xuất bản.",
+      "Với tôi, một cuốn sách chứa thời gian, trí tuệ và cả những trăn trở của người viết. Dù biên tập, hiệu đính hay dịch, tôi luôn xem mình là cộng sự của tác giả."
+    ],
+    "nguyen_tac_h": "Ba nguyên tắc khi làm bản thảo",
+    "nguyen_tac": [
+      ["Tôn trọng giọng điệu nguyên bản", "Mỗi tác giả có một nhịp thở riêng. Việc của người biên tập là giúp giọng nói ấy vang lên trong trẻo nhất, chứ không gò tác phẩm theo thói quen của mình."],
+      ["Nhạy với ngữ cảnh tiếng Việt", "Khi dịch hay hiệu đính, tôi cân giữa độ chính xác của từ gốc với nhạc tính, sức gợi và vẻ tự nhiên của tiếng Việt hôm nay."],
+      ["Biết ẩn mình", "Khi cuốn sách mở ra, chỉ nên có cuộc trò chuyện trọn vẹn giữa người viết và người đọc."]
+    ]
+  },
+  "dich_vu": {
+    "h2": "Tôi có thể giúp gì cho cuốn sách của bạn",
+    "nut": "Hỏi về dịch vụ này",
+    "nhan": "Bạn nhận được",
+    "muc": [
+      {"ten": "Thẩm định bản thảo", "p": "Đọc và đánh giá nội dung, cấu trúc, khả năng xuất bản ở Việt Nam, kèm gợi ý gửi nhà xuất bản phù hợp.", "ds": ["Điểm mạnh, điểm yếu cốt lõi", "Nhóm độc giả và chỗ đứng trên thị trường", "Gợi ý về nhân vật, nhịp kể hoặc lập luận"], "kq": "Bản nhận xét kèm lộ trình hoàn thiện bản thảo"},
+      {"ten": "Biên tập bản thảo", "p": "Đi cùng tác giả từng câu chữ: chỉnh cấu trúc, làm sạch câu văn và giữ giọng riêng của người viết.", "ds": ["Biên tập cấu trúc: mạch truyện, nhịp, chương hồi", "Biên tập câu chữ và diễn đạt", "Hiệu đính, đối chiếu thuật ngữ và dữ kiện"], "kq": "Bản thảo hoàn thiện, đã trao đổi trực tiếp với tác giả"},
+      {"ten": "Dịch sách", "p": "Dịch từ tiếng Nhật và tiếng Anh sang tiếng Việt, sát nghĩa mà vẫn tự nhiên.", "ds": ["Truyện tranh, truyện thiếu nhi", "Văn học, sách nghệ thuật", "Bảng thuật ngữ và chú giải ngữ cảnh"], "kq": "Bản dịch chỉn chu, sẵn sàng giao cho nhà xuất bản"},
+      {"ten": "Tư vấn xuất bản", "p": "Dành cho tác giả độc lập, tổ chức văn hóa hoặc doanh nghiệp muốn làm một ấn phẩm chỉn chu.", "ds": ["Khổ sách, giấy in, bìa và quy cách", "Làm việc với nhà xuất bản để xin giấy phép", "Kế hoạch phát hành và ra mắt sách"], "kq": "Hồ sơ dự án từ ý tưởng đến khi sách lên kệ"}
+    ]
+  },
+  "kinh_nghiem": {
+    "h2": "Kinh nghiệm",
+    "muc": [
+      ["2025 đến nay", "Quản lý xuất bản", "Kỳ Chương Di Nghệ", "Quản lý dự án xuất bản sách nghệ thuật Hiện tại màu lam (The Blues of Now) của Nguyễn Minh Quang."],
+      ["10/2025 đến nay", "Chuyên gia ngôn ngữ tự do", "DeepL, làm việc từ xa", "Đánh giá, hiệu chỉnh bản dịch AI giữa tiếng Nhật, tiếng Anh và tiếng Việt về độ chính xác, độ tự nhiên và sự phù hợp văn hóa."],
+      ["12/2024 – 6/2026", "Trưởng phòng Xuất bản", "SBOOKS", "Xây dựng tiêu chí thẩm định dự án, quản lý chất lượng nội dung, điều phối biên tập, hiệu đính và hoàn thiện bản thảo văn học, học thuật."],
+      ["2023 – 2024", "Quản lý cộng đồng Việt Nam", "LinQ Inc., Nhật Bản, làm việc từ xa", "Xây dựng nội dung, chăm sóc cộng đồng người dùng và nghiên cứu chiến lược truyền thông cho thị trường Việt Nam."],
+      ["2020 – 2021", "Biên dịch tiếng Nhật", "NHN Entertainment Vietnam", "Biên dịch và hiệu đính truyện tranh cho nền tảng COMICO Việt Nam."],
+      ["2020", "Biên tập viên", "Đông A", "Biên tập Truyện cổ Grimm, biên soạn chú thích cho Số đỏ, đọc bông và soát lỗi nhiều đầu sách khác."]
+    ],
+    "hoc_h": "Học vấn và chứng chỉ",
+    "hoc": ["Cử nhân Ngôn ngữ Nhật, Trường Đại học Sư phạm TP. Hồ Chí Minh", "Chứng chỉ Nghiệp vụ biên tập xuất bản, Học viện Báo chí và Tuyên truyền", "Chứng chỉ Nghiệp vụ phát hành xuất bản phẩm, Trường Đại học Văn hóa Hà Nội"],
+    "doi_tac_h": "Đã làm việc cùng"
+  },
+  "lien_he": {
+    "h2": "Kể tôi nghe về cuốn sách của bạn",
+    "p": "Email là cách nhanh nhất. Bản thảo và ý tưởng bạn gửi đều được giữ kín.",
+    "chep": "Chép địa chỉ", "da_chep": "Đã chép", "loi_chep": "Hãy chọn và chép địa chỉ ở trên",
+    "dien_thoai": "Điện thoại", "noi": "Nơi làm việc", "noi_v": "TP. Hồ Chí Minh, hoặc từ xa"
+  },
+  "chan": "Biên tập, dịch và xuất bản sách tại TP. Hồ Chí Minh.",
+  "len_dau": "Lên đầu trang",
+  "k404": ["Trang này không có trên kệ", "Địa chỉ có thể đã đổi hoặc gõ nhầm.", "Về trang chủ"]
+}
