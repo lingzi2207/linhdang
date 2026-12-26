@@ -104,7 +104,7 @@ header details li a{display:flex;align-items:center;min-height:48px;padding:0 20
 header .trong{gap:16px}.nn{order:2;padding-left:12px}
 .mo .chu,.dau-muc{grid-template-columns:minmax(0,1fr)}
 .ke{overflow-x:auto;overflow-y:hidden;margin-inline:calc(max(5vw,20px)*-1);padding:16px max(5vw,20px) 0;height:316px;scrollbar-width:none}.ke::-webkit-scrollbar{display:none}
-.gay{flex:none;width:calc(var(--day)*.92px)}.gay b{font-size:calc(var(--cp)*.86)}
+.gay{flex:none;width:calc(var(--day)*.92px)}.gay b{font-size:calc(var(--cp)*.8)}
 .gt .hai,.kn .hai{grid-template-columns:minmax(0,1fr)}.kn aside{position:static}.ba{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){
 body{font-size:18px}.mo p,.dau-muc p,.lh>.trong>p{font-size:19px}
