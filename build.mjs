@@ -3,7 +3,9 @@ import { readFileSync as doc, writeFileSync as ghi, mkdirSync, cpSync, rmSync, e
 const J = (f) => JSON.parse(doc(new URL(`content/${f}.json`, import.meta.url)));
 const xemThu = process.argv.includes('--xem-thu');
 const ra = xemThu ? 'xem-thu' : 'dist';
-const chung = J('chung'), sach = J('sach'), chu = { vi: J('vi'), en: J('en') };
+const chung = J('chung'), sach = J('sach'), chu = { vi: J('vi'), en: J('en') }, mau = J('mau'), M = mau[chung.mau];
+// Bảng màu đang dùng: khoá "mau" trong content/chung.json, các bảng nằm ở content/mau.json
+const bangMau = (m, g = '') => `${g || ':root'}{${Object.entries(m.bien).map(([k, v]) => `--${k}:${v}`).join(';')};--focus:var(--chinh)}` + Object.entries(m.sach).map(([k, [b, c = '#fff', n]]) => `${g} .${k}{--b:${b};--c:${c}${n ? `;--n:${n}` : ''}}`).join('');
 const e = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const t = (v, l) => (v && typeof v === 'object' ? v[l] : v) || '';
 const so = (s) => s.replace(/\D/g, '').replace(/^0/, '84');
@@ -15,7 +17,7 @@ const vung = {
 const phong = (g) => Object.entries(vung).map(([k, r]) => [
   ['Alegreya', '400 900', `alegreya-${k}-wght-normal`], ['Alegreya Sans', 400, `alegreya-sans-${k}-400-normal`], ['Alegreya Sans', 700, `alegreya-sans-${k}-700-normal`],
 ].map(([f, w, n]) => `@font-face{font-family:"${f}";font-weight:${w};font-display:swap;src:url(${g}fonts/${n}.woff2) format("woff2");unicode-range:${r}}`).join('')).join('');
-const css = (g) => (phong(g) + doc('src/style.css', 'utf8')).replace(/\/\*[^]*?\*\//g, '').replace(/\n/g, '');
+const css = (g) => (phong(g) + (xemThu ? '' : bangMau(M)) + doc('src/style.css', 'utf8')).replace(/\/\*[^]*?\*\//g, '').replace(/\n/g, '');
 const js = doc('src/app.js', 'utf8');
 
 const than = (l, g) => {
@@ -45,14 +47,14 @@ ${G.p.map((p) => `<p>${e(p)}</p>`).join('')}</div></div><h3 class="ntac">${e(G.n
 </main><footer><div class="trong"><span>© ${new Date().getFullYear()} Đặng Thị Tuyết Linh. ${e(c.chan)}</span><a href="#dau">${e(c.len_dau)}</a></div></footer>`;
 };
 
-const BIEU = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="4" fill="#2237a8"/><path d="M6 8h5v18H6z" fill="#c9341f"/><path d="M12 5h6v21h-6z" fill="#f4b528"/><path d="M19 10h4v16h-4z" fill="#fff"/><path d="M24 7h3v19h-3z" fill="#8fb0f2"/></svg>`;
+const BIEU = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="4" fill="${M.bien.mo}"/><path d="M6 8h5v18H6z" fill="${M.sach.son[0]}"/><path d="M12 5h6v21h-6z" fill="${M.sach.vang[0]}"/><path d="M19 10h4v16h-4z" fill="${M.sach.trang[0]}"/><path d="M24 7h3v19h-3z" fill="${M.sach.lam[0]}"/></svg>`;
 const D = chung.ten_mien;
 const dauTrang = (l) => {
   const c = chu[l], u = l === 'vi' ? '/' : '/en/';
   const ld = { '@context': 'https://schema.org', '@type': 'Person', name: 'Đặng Thị Tuyết Linh', alternateName: 'Linh Đặng', url: D + '/', image: D + '/linh.jpg', email: `mailto:${chung.email}`, jobTitle: l === 'vi' ? ['Biên tập viên', 'Dịch giả'] : ['Book editor', 'Translator'], knowsLanguage: ['vi', 'ja', 'en'], address: { '@type': 'PostalAddress', addressLocality: 'Ho Chi Minh City', addressCountry: 'VN' }, sameAs: [chung.linkedin, chung.facebook].filter(Boolean) };
   return `<title>${e(c.title)}</title><meta name="description" content="${e(c.description)}"><link rel="canonical" href="${D + u}"><link rel="alternate" hreflang="vi" href="${D}/"><link rel="alternate" hreflang="en" href="${D}/en/"><link rel="alternate" hreflang="x-default" href="${D}/">
 <meta property="og:type" content="website"><meta property="og:url" content="${D + u}"><meta property="og:site_name" content="Linh Đặng"><meta property="og:locale" content="${l === 'vi' ? 'vi_VN' : 'en_US'}"><meta property="og:title" content="${e(c.title)}"><meta property="og:description" content="${e(c.description)}"><meta property="og:image" content="${D}/chia-se-${l}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${e(c.title)}"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#2237a8"><link rel="icon" href="/bieu-tuong.svg" type="image/svg+xml"><link rel="preload" href="/fonts/alegreya-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="${M.bien.mo}"><link rel="icon" href="/bieu-tuong.svg" type="image/svg+xml"><link rel="preload" href="/fonts/alegreya-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`;
 };
 const vo = (l, dau, body, g = '/') => `<!DOCTYPE html>
@@ -62,16 +64,21 @@ ${dau}<style>${css(g)}</style></head><body>${body}</body></html>`;
 rmSync(ra, { recursive: true, force: true }); mkdirSync(ra, { recursive: true });
 cpSync('public', ra, { recursive: true });
 if (xemThu) {
-  // Bản xem thử: một tệp, đổi ngôn ngữ ngay trong trang
-  const dau = `<title>Web Linh Đặng</title><meta name="claude:search" content="Bản xem thử web cá nhân của một biên tập viên và dịch giả sách: kệ sách bấm được trên nền xanh lam, danh mục sách lọc theo phần việc, giới thiệu, dịch vụ, kinh nghiệm, liên hệ. Có bản tiếng Việt và tiếng Anh. Portfolio website preview.">`;
+  // Bản xem thử: một tệp, đổi ngôn ngữ và bảng màu ngay trong trang
+  const ds = process.argv.includes('--so-mau') ? Object.keys(mau).filter((k) => k !== chung.mau).concat(chung.mau) : [chung.mau];
+  const cssMau = Object.entries(mau).filter(([k]) => ds.includes(k)).map(([k, m]) => bangMau(m, `[data-mau=${k}]`)).join('')
+    + `body{padding-bottom:78px}.chon-mau{position:fixed;inset:auto 0 0;z-index:8;background:#fff;color:#22262d;box-shadow:0 -4px 22px #0000002e;padding:7px max(10px,env(safe-area-inset-left,0px)) calc(7px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:4px}.chon-mau button{flex:1 1 0;max-width:190px;min-height:58px;white-space:nowrap;font:400 14px/1.15 var(--than);background:none;color:inherit;border:2px solid transparent;border-radius:6px;padding:5px 3px;cursor:pointer;display:grid;gap:5px;align-content:center}.chon-mau button:hover{background:#f1f1ef}.chon-mau button:focus-visible{outline:3px solid #22262d;outline-offset:-3px}.chon-mau [aria-pressed=true]{border-color:#22262d;font-weight:700}.chon-mau i{display:flex;height:20px;border-radius:3px;overflow:hidden;box-shadow:inset 0 0 0 1px #00000026}.chon-mau i u{flex:1}`;
+  const thanhMau = ds.length > 1 ? `<aside class="chon-mau" aria-label="Bảng màu">${ds.map((k, i) => { const m = mau[k]; return `<button type="button" data-chon="${k}" aria-pressed="${!i}"><i aria-hidden="true">${[m.bien.mo, m.bien.nut, m.bien.dv, m.sach.son[0], m.sach.luc[0]].map((x) => `<u style="background:${x}"></u>`).join('')}</i>${k === chung.mau ? '' : `${i + 1}. `}${e(m.ten.vi)}</button>`; }).join('')}</aside>` : '';
+  const doiMau = ds.length > 1 ? `<script>for(const b of document.querySelectorAll('[data-chon]'))b.onclick=()=>{document.documentElement.dataset.mau=b.dataset.chon;for(const x of document.querySelectorAll('[data-chon]'))x.setAttribute('aria-pressed',x===b)}</script>` : '';
+  const dau = `<title>Web Linh Đặng</title><meta name="claude:search" content="Bản xem thử web cá nhân của một biên tập viên và dịch giả sách: kệ sách bấm được, danh mục sách lọc theo phần việc, giới thiệu, dịch vụ, kinh nghiệm, liên hệ. Có bản tiếng Việt và tiếng Anh${process.argv.includes('--so-mau') ? ', và một thanh ở đáy trang để đổi qua lại giữa các bảng màu' : ''}. Portfolio website preview.">`;
   const doi = `for(const a of document.querySelectorAll('[data-ngon-ngu]'))a.onclick=(v)=>{v.preventDefault();const l=a.dataset.ngonNgu;if(l===document.documentElement.lang)return;const y=scrollY;document.documentElement.lang=l;goc.innerHTML=ban[l].innerHTML;batTrang();ganNN();scrollTo({top:y,behavior:'instant'})}`;
-  ghi(`${ra}/index.html`, vo('vi', dau, `<div id="goc">${than('vi', '')}</div><template id="ban-vi">${than('vi', '')}</template><template id="ban-en">${than('en', '')}</template><script>${js}</script><script>{const goc=document.getElementById('goc'),ban={vi:document.getElementById('ban-vi'),en:document.getElementById('ban-en')};const ganNN=()=>{${doi}};ganNN()}</script>`, ''));
+  ghi(`${ra}/index.html`, vo('vi', dau + `<style>${cssMau}</style>`, `<div id="goc">${than('vi', '')}</div><template id="ban-vi">${than('vi', '')}</template><template id="ban-en">${than('en', '')}</template><script>${js}</script><script>{const goc=document.getElementById('goc'),ban={vi:document.getElementById('ban-vi'),en:document.getElementById('ban-en')};const ganNN=()=>{${doi}};ganNN()}</script>${thanhMau}${doiMau}`, '').replace('<html ', `<html data-mau="${ds[0]}" `));
 } else {
   const cu = `<script>if(/[?&]lang=en/.test(location.search))location.replace('/en/'+location.hash)</script>`; // liên kết của web cũ
   ghi(`${ra}/index.html`, vo('vi', cu + dauTrang('vi'), than('vi', '/') + `<script>${js}</script>`));
   mkdirSync(`${ra}/en`); ghi(`${ra}/en/index.html`, vo('en', dauTrang('en'), than('en', '/') + `<script>${js}</script>`));
   const k = (l) => `<div lang="${l}" style="margin-top:28px"><h1 style="font-size:44px">${e(chu[l].k404[0])}</h1><p style="margin:10px 0">${e(chu[l].k404[1])}</p><a href="${l === 'vi' ? '/' : '/en/'}">${e(chu[l].k404[2])}</a></div>`;
-  ghi(`${ra}/404.html`, vo('vi', `<title>404 | Linh Đặng</title><meta name="robots" content="noindex"><link rel="icon" href="/bieu-tuong.svg">`, `<main class="dai" style="background:var(--lam);color:#fff;min-height:100vh"><div class="trong">${k('vi')}${k('en')}</div></main>`));
+  ghi(`${ra}/404.html`, vo('vi', `<title>404 | Linh Đặng</title><meta name="robots" content="noindex"><link rel="icon" href="/bieu-tuong.svg">`, `<main class="dai" style="background:var(--mo);color:var(--mo-chu);min-height:100vh"><div class="trong">${k('vi')}${k('en')}</div></main>`));
   ghi(`${ra}/bieu-tuong.svg`, BIEU);
   ghi(`${ra}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${D}/sitemap.xml\n`);
   ghi(`${ra}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${['/', '/en/'].map((u) => `<url><loc>${D + u}</loc><xhtml:link rel="alternate" hreflang="vi" href="${D}/"/><xhtml:link rel="alternate" hreflang="en" href="${D}/en/"/></url>`).join('')}</urlset>\n`);

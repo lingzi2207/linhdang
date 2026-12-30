@@ -1,0 +1,22 @@
+{
+  "xanh-ruc": {
+    "ten": {"vi": "Xanh rực", "en": "Bright blue"},
+    "bien": {"mo": "#2237a8", "mo-chu": "#fff", "mo-vien": "#ffffff59", "van": "#18277c", "nut": "#f4b528", "nut-chu": "#1d1a17", "nut-re": "#ffc94f", "giay": "#fff", "muc": "#1d1a17", "phu": "#5b554d", "ke": "#dcd8d1", "chinh": "#2237a8", "nhat": "#eef0fa", "chon": "#fff3d1", "gt": "#211c16", "gt-chu": "#fbf8f2", "gt-phu": "#cfc7ba", "gt-vien": "#6e6557", "nhan": "#f4b528", "dv": "#f4b528", "lh": "#2237a8", "lh-phu": "#cdd5f7", "lh-nut": "#f4b528", "lh-nut-chu": "#1d1a17", "lh-nut-re": "#ffc94f", "chan": "#18277c", "chan-chu": "#dfe4fb", "toi": "#0000004d", "sang": "#ffffff2e"},
+    "sach": {"lam": ["#8fb0f2", "#14226f"], "troi": ["#4f86cf"], "cham": ["#101a55"], "son": ["#c9341f"], "cam": ["#e2701d", "#1d0f04"], "vang": ["#f4b528", "#2b1d00"], "luc": ["#2d7a58"], "tim": ["#6a4fa3"], "hong": ["#eba6a0", "#4d1512", "#8a2c25"], "trang": ["#f7f3ea", "#1d1a17"], "muc": ["#1d1a17"]}
+  },
+  "reu-nhat": {
+    "ten": {"vi": "Rêu nhạt", "en": "Pale moss"},
+    "bien": {"mo": "#dde3d8", "mo-chu": "#20322a", "mo-vien": "#20322a40", "van": "#b4bfae", "nut": "#2f4a3d", "nut-chu": "#f7f8f4", "nut-re": "#3c5c4d", "giay": "#fff", "muc": "#212622", "phu": "#59615a", "ke": "#d9ddd6", "chinh": "#2f4a3d", "nhat": "#eef1eb", "chon": "#f3eddd", "gt": "#20322a", "gt-chu": "#f2f4ee", "gt-phu": "#bccabf", "gt-vien": "#56695e", "nhan": "#dcc99a", "dv": "#ebe2d8", "lh": "#2f4a3d", "lh-phu": "#c2d0c6", "lh-nut": "#e6d9b8", "lh-nut-chu": "#20322a", "lh-nut-re": "#f0e7cf", "chan": "#20322a", "chan-chu": "#d3ddd5", "toi": "#0000002b", "sang": "#ffffff24"},
+    "sach": {"lam": ["#93a99a", "#14241c"], "troi": ["#58737f"], "cham": ["#24382f"], "son": ["#8c4c3f"], "cam": ["#c29a7b", "#2a1a0c"], "vang": ["#d5c08d", "#2b220c"], "luc": ["#4f6d5b"], "tim": ["#6d6277"], "hong": ["#dbbdb2", "#47251c", "#7c4234"], "trang": ["#fbfaf6", "#212622"], "muc": ["#2b2d2a"]}
+  },
+  "cham-khoi": {
+    "ten": {"vi": "Chàm khói", "en": "Smoky indigo"},
+    "bien": {"mo": "#2f3e58", "mo-chu": "#f6f5f1", "mo-vien": "#ffffff40", "van": "#222e43", "nut": "#e2d2ae", "nut-chu": "#222b3a", "nut-re": "#eee1c5", "giay": "#fff", "muc": "#22262d", "phu": "#5b616b", "ke": "#dadde2", "chinh": "#2f3e58", "nhat": "#eef0f3", "chon": "#f4eddc", "gt": "#23272e", "gt-chu": "#f4f3ef", "gt-phu": "#bfc3ca", "gt-vien": "#5c636e", "nhan": "#e2d2ae", "dv": "#e6dcc7", "lh": "#2f3e58", "lh-phu": "#c3cbd9", "lh-nut": "#e2d2ae", "lh-nut-chu": "#222b3a", "lh-nut-re": "#eee1c5", "chan": "#222e43", "chan-chu": "#d5dae3", "toi": "#00000033", "sang": "#ffffff1f"},
+    "sach": {"lam": ["#aab9cf", "#1e2a40"], "troi": ["#587490"], "cham": ["#1b2537"], "son": ["#8a4841"], "cam": ["#c09a76", "#2a1a0c"], "vang": ["#dcc795", "#2d230c"], "luc": ["#546d5f"], "tim": ["#675e7b"], "hong": ["#d8bab2", "#47251f", "#7a4038"], "trang": ["#f2eee6", "#22262d"], "muc": ["#2a2a2d"]}
+  },
+  "man-chin": {
+    "ten": {"vi": "Mận chín", "en": "Ripe plum"},
+    "bien": {"mo": "#4b303d", "mo-chu": "#faf4f1", "mo-vien": "#ffffff40", "van": "#38232d", "nut": "#ecd5cc", "nut-chu": "#38212b", "nut-re": "#f5e5de", "giay": "#fff", "muc": "#292225", "phu": "#665b5f", "ke": "#e2dbdc", "chinh": "#4b303d", "nhat": "#f5eff0", "chon": "#f8ebe5", "gt": "#2a2226", "gt-chu": "#f7f2f0", "gt-phu": "#cbbfc1", "gt-vien": "#6a5c61", "nhan": "#e6bfb2", "dv": "#efe3de", "lh": "#4b303d", "lh-phu": "#dcc9cd", "lh-nut": "#ecd5cc", "lh-nut-chu": "#38212b", "lh-nut-re": "#f5e5de", "chan": "#38232d", "chan-chu": "#e6d9dc", "toi": "#00000033", "sang": "#ffffff1f"},
+    "sach": {"lam": ["#bdb5c9", "#2c2338"], "troi": ["#6d6b88"], "cham": ["#2b1f30"], "son": ["#96505a"], "cam": ["#c4967f", "#2c160d"], "vang": ["#dcc8a6", "#2e220f"], "luc": ["#616c5c"], "tim": ["#7a6284"], "hong": ["#dfbdba", "#4a2226", "#803f48"], "trang": ["#f7f1ec", "#292225"], "muc": ["#292426"]}
+  }
+}
